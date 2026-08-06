@@ -69,8 +69,6 @@ ${BlocklyGames.html.headerBar(ij, BlocklyGames.getMsg('Games.music', true), '', 
   </tr>
 </table>
 
-${(ij.level === 10 && !ij.html) ? Music.html.gallery_(ij.lang) : ''}
-
 ${Music.html.toolbox_(ij.level)}
 <div id="blockly"></div>
 
@@ -83,52 +81,6 @@ ${Music.html.helpDialogs_(ij.level, ij.html)}
 `;
 };
 
-/**
- * Gallery view button and submission form.
- * @param {string} lang ISO language code.
- * @returns {string} HTML.
- * @private
- */
-Music.html.gallery_ = function(lang) {
-  return `
-<table style="padding-top: 1em; width: 400px;">
-  <tr>
-    <td style="text-align: center;">
-      <form action="/gallery" target="music-gallery">
-        <input type="hidden" name="app" value="music">
-        <input type="hidden" name="lang" value="${lang}">
-        <button type="submit" title="${BlocklyGames.getMsg('Music.galleryTooltip', true)}">
-          <img src="common/1x1.gif" class="gallery icon21"> ${BlocklyGames.getMsg('Music.galleryMsg', true)}
-        </button>
-      </form>
-    </td>
-    <td style="text-align: center;">
-      <button id="submitButton" title="${BlocklyGames.getMsg('Music.submitTooltip', true)}">
-        <img src="common/1x1.gif" class="camera icon21"> ${BlocklyGames.getMsg('Music.submitMsg', true)}
-      </button>
-    </td>
-  </tr>
-</table>
-<div id="galleryDialog" class="dialogHiddenContent">
-    <form id="galleryForm" action="/scripts/gallery_submit.py" method="post" onsubmit="return false">
-    <header>${BlocklyGames.getMsg('Music.submitTooltip', true)}</header>
-    <canvas id="thumbnail" width=200 height=200></canvas>
-    <input type="hidden" name="app" value="music">
-    <input id="galleryThumb" type="hidden" name="thumb">
-    <input id="galleryXml" type="hidden" name="data">
-    <div>
-      ${BlocklyGames.getMsg('Games.submitTitle', true)}
-      <input id="galleryTitle" type="text" name="title" maxlength=32 required>
-    </div>
-
-    <div class="farSide">
-      <button class="addHideHandler" type="button">${BlocklyGames.esc(Blockly.Msg['DIALOG_CANCEL'])}</button>
-      <button id="galleryOk" class="secondary" type="submit">${BlocklyGames.esc(Blockly.Msg['DIALOG_OK'])}</button>
-    </div>
-  </form>
-</div>
-`;
-};
 
 /**
  * Toolboxes for each level.

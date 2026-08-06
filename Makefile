@@ -38,10 +38,7 @@ pond-tutor: common
 pond-duck: common
 	python build/compress.py pond/duck
 
-gallery: common
-	python build/compress.py gallery
-
-games: index puzzle maze bird turtle movie music pond-tutor pond-duck gallery
+games: index puzzle maze bird turtle movie music pond-tutor pond-duck
 
 common:
 	@echo "Converting messages.js to JSON for Translatewiki."

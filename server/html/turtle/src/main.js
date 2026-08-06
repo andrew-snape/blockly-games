@@ -24,7 +24,6 @@ goog.require('Blockly.Xml');
 goog.require('Blockly.ZoomControls');
 goog.require('BlocklyCode');
 goog.require('BlocklyDialogs');
-goog.require('BlocklyGallery');
 goog.require('BlocklyGames');
 goog.require('BlocklyInterface');
 goog.require('Slider');
@@ -124,10 +123,6 @@ function init() {
   Blockly.JavaScript.addReservedWords('moveForward,moveBackward,' +
       'turnRight,turnLeft,penUp,penDown,penWidth,penColour,' +
       'hideTurtle,showTurtle,print,font');
-
-  if (BlocklyGames.getElementById('submitButton')) {
-    BlocklyGames.bindClick('submitButton', submitToGallery);
-  }
 
   // Initialize the slider.
   const sliderSvg = BlocklyGames.getElementById('slider');
@@ -859,26 +854,6 @@ function checkAnswer() {
   // Clear executedCode as a signal that we are done executing.
   // The abortOffer dialog won't appear during execution.
   BlocklyInterface.executedCode = '';
-}
-
-/**
- * Send an image of the canvas to gallery.
- */
-function submitToGallery() {
-  if (!canSubmit) {
-    alert(BlocklyGames.getMsg('Turtle.submitDisabled', false));
-    return;
-  }
-  // Encode the thumbnail.
-  const thumbnail = BlocklyGames.getElementById('thumbnail');
-  const ctxThumb = thumbnail.getContext('2d');
-  ctxThumb.globalCompositeOperation = 'copy';
-  ctxThumb.drawImage(ctxDisplay.canvas, 0, 0, 200, 200);
-  const thumbData = thumbnail.toDataURL('image/png');
-  BlocklyGames.getElementById('galleryThumb').value = thumbData;
-
-  // Show the dialog.
-  BlocklyGallery.showGalleryForm();
 }
 
 /**
