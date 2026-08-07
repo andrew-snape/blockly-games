@@ -22,7 +22,6 @@ Use this encrypted password in the 'XXXXXXX...' below.
 > sudo apt-get install default-jre
 > sudo apt-get install nginx
 > sudo apt-get install fcgiwrap
-> sudo ln -s /usr/bin/python3 /usr/bin/python
 
 > sudo adduser bg-user
 > sudo chgrp bg-user /bg-data

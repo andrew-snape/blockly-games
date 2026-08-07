@@ -10,6 +10,11 @@
  */
 'use strict';
 
+// Replaced with the deploy commit SHA at build time (see
+// .github/workflows/pages.yml) and appended to generated asset URLs below,
+// so a new deploy is never masked by a stale CDN or browser cache.
+var BUILD_VERSION = '%%BUILD_VERSION%%';
+
 // Redirect to new domain.
 if (location.host === 'blockly-games.appspot.com' ||
     location.host === 'www.blockly.games') {
@@ -70,7 +75,7 @@ if (location.host === 'blockly-games.appspot.com' ||
   if (debug) {
     script.src = 'generated/msg/' + lang + '.js';
   } else {
-    script.src = appName + '/generated/msg/' + lang + '.js';
+    script.src = appName + '/generated/msg/' + lang + '.js?v=' + BUILD_VERSION;
   }
   script.type = 'text/javascript';
   document.head.appendChild(script);
@@ -79,7 +84,7 @@ if (location.host === 'blockly-games.appspot.com' ||
   if (debug) {
     script.src = appName + '/generated/uncompressed.js';
   } else {
-    script.src = appName + '/generated/compressed.js';
+    script.src = appName + '/generated/compressed.js?v=' + BUILD_VERSION;
   }
   script.type = 'text/javascript';
   document.head.appendChild(script);
