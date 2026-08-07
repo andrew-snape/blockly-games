@@ -47,45 +47,55 @@ common:
 	python build/json_to_js.py
 	@echo
 
+# Pinned versions of third-party dependencies fetched by `deps`, below.
+# Bump these deliberately (and re-test `make deps games`) rather than
+# floating on `master`/`latest`, which can silently break builds -- e.g.
+# an unpinned Closure Compiler upgrade once required a newer JRE than CI had.
+CLOSURE_COMPILER_VERSION = 20260804.0.0
+ACE_BUILDS_SHA = 184177de1dcc5946b093edba0b0fe1c29c2a127a
+BLOCKLY_FOR_BG_SHA = 837051b5466457a8f4e956b95bff334d95c26b85
+SOUNDJS_SHA = 5213ac5696142bcba216ef10bef3105e5be1d4ef
+JS_INTERPRETER_SHA = 45d00b0c86e48cca1bb3af0f711bc4c0d626c359
+
 deps:
 	$(foreach bin,$(REQUIRED_BINS),\
 	    $(if $(shell command -v $(bin) 2> /dev/null),$(info Found `$(bin)`),$(error Please install `$(bin)`)))
 	mkdir -p build/third-party-downloads
-	wget -N https://unpkg.com/google-closure-compiler-java/compiler.jar;
+	wget -N https://unpkg.com/google-closure-compiler-java@$(CLOSURE_COMPILER_VERSION)/compiler.jar;
 	mv -f compiler.jar build/third-party-downloads/closure-compiler.jar;
 
 	mkdir -p server/html/third-party
 	wget -N https://unpkg.com/@babel/standalone@7.14.8/babel.min.js
 	mv babel.min.js server/html/third-party/
 
-	wget https://github.com/ajaxorg/ace-builds/archive/refs/heads/master.zip
-	unzip -u master.zip
-	rm master.zip
+	wget https://github.com/ajaxorg/ace-builds/archive/$(ACE_BUILDS_SHA).zip -O ace-builds.zip
+	unzip -u ace-builds.zip
+	rm ace-builds.zip
 	rm -rf server/html/third-party/ace/
-	mv ace-builds-master/src-noconflict/ server/html/third-party/ace/
-	rm -r ace-builds-master/
+	mv ace-builds-$(ACE_BUILDS_SHA)/src-noconflict/ server/html/third-party/ace/
+	rm -r ace-builds-$(ACE_BUILDS_SHA)/
 
-	wget https://github.com/NeilFraser/blockly-for-BG/archive/refs/heads/master.zip
-	unzip -u master.zip
-	rm master.zip
+	wget https://github.com/NeilFraser/blockly-for-BG/archive/$(BLOCKLY_FOR_BG_SHA).zip -O blockly-for-bg.zip
+	unzip -u blockly-for-bg.zip
+	rm blockly-for-bg.zip
 	rm -rf server/html/third-party/blockly/
-	mv blockly-for-BG-master/ server/html/third-party/blockly/
+	mv blockly-for-BG-$(BLOCKLY_FOR_BG_SHA)/ server/html/third-party/blockly/
 
-	wget https://github.com/CreateJS/SoundJS/archive/refs/heads/master.zip
-	unzip -u master.zip
-	rm master.zip
+	wget https://github.com/CreateJS/SoundJS/archive/$(SOUNDJS_SHA).zip -O soundjs.zip
+	unzip -u soundjs.zip
+	rm soundjs.zip
 	rm -rf server/html/third-party/SoundJS/
-	mv SoundJS-master/lib/ server/html/third-party/SoundJS/
-	rm -r SoundJS-master/
+	mv SoundJS-$(SOUNDJS_SHA)/lib/ server/html/third-party/SoundJS/
+	rm -r SoundJS-$(SOUNDJS_SHA)/
 
 	cp third-party/base.js server/html/third-party/
 	cp -R third-party/soundfonts server/html/third-party/
 
-	wget https://github.com/NeilFraser/JS-Interpreter/archive/refs/heads/master.zip
-	unzip -u master.zip
-	rm master.zip
+	wget https://github.com/NeilFraser/JS-Interpreter/archive/$(JS_INTERPRETER_SHA).zip -O js-interpreter.zip
+	unzip -u js-interpreter.zip
+	rm js-interpreter.zip
 	rm -rf server/html/third-party/JS-Interpreter/
-	mv JS-Interpreter-master/ server/html/third-party/JS-Interpreter/
+	mv JS-Interpreter-$(JS_INTERPRETER_SHA)/ server/html/third-party/JS-Interpreter/
 	@# Compile JS-Interpreter using SIMPLE_OPTIMIZATIONS because the Music game needs to mess with the stack.
 	java -jar build/third-party-downloads/closure-compiler.jar\
 	  --language_out ECMASCRIPT5\
